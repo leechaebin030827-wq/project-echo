@@ -18,7 +18,12 @@ const openDatabase = () => new Promise((resolve, reject) => {
       database.createObjectStore(SCATTER_STORE_NAME, { keyPath: 'world' });
     }
   };
-  request.onsuccess = () => resolve(request.result);
+  request.onsuccess = () => {
+    const database = request.result;
+    // Let another tab clear the archive without an idle connection blocking it.
+    database.onversionchange = () => database.close();
+    resolve(database);
+  };
   request.onerror = () => reject(request.error ?? new Error('Photo archive could not be opened.'));
 });
 

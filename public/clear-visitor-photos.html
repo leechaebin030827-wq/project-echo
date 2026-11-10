@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO 촬영 사진 삭제</title>
+<style>
+  body { max-width: 640px; margin: 12vh auto; padding: 24px; background: #101719; color: #eef2f0; font: 18px/1.7 system-ui, sans-serif; }
+  code { overflow-wrap: anywhere; }
+  #status { padding: 20px; border: 1px solid #71817d; }
+  a { color: #b4e6cc; }
+</style>
+<h1>ECHO 촬영 사진 삭제</h1>
+<p>현재 주소: <code id="origin"></code></p>
+<p id="status" role="status">사진 원본과 월드에 흩어진 사진 데이터를 삭제하고 있습니다…</p>
+<p>다른 ECHO 탭은 닫아 주세요. 열려 있는 전시 화면의 메모리에 사진이 남아 있거나 다시 저장될 수 있습니다.</p>
+<p id="other"></p>
+<script type="module">
+  const status = document.querySelector('#status');
+  document.querySelector('#origin').textContent = location.origin;
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    const other = new URL(location.href);
+    other.hostname = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+    const link = document.createElement('a');
+    link.href = other.href;
+    link.textContent = `다른 주소의 사진도 삭제: ${other.origin}`;
+    document.querySelector('#other').append(link);
+  }
+  try {
+    if (!('indexedDB' in window)) throw new Error('이 브라우저에서 저장소에 접근할 수 없습니다.');
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.deleteDatabase('echo-visitor-photo-archive');
+      request.onblocked = () => {
+        status.textContent = '삭제 대기 중입니다. 다른 ECHO 탭을 모두 닫으면 자동으로 계속됩니다.';
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = resolve;
+    });
+    // Listing databases does not recreate the deleted archive.
+    if (indexedDB.databases) {
+      const databases = await indexedDB.databases();
+      if (databases.some(({ name }) => name === 'echo-visitor-photo-archive')) {
+        throw new Error('다른 탭이 저장소를 다시 만들었습니다. ECHO 탭을 닫고 새로고침해 주세요.');
+      }
+    }
+    status.textContent = '삭제 완료: 이 브라우저·현재 주소의 사진 원본과 흩어진 사진 저장소를 모두 삭제했습니다.';
+    document.documentElement.dataset.cleanup = 'complete';
+  } catch (error) {
+    status.textContent = `삭제 실패: ${error.message} 다른 ECHO 탭을 닫고 새로고침해 주세요.`;
+    document.documentElement.dataset.cleanup = 'failed';
+  }
+</script>
+</html>
