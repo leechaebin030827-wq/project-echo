@@ -32,7 +32,6 @@
   background: rgba(5, 10, 15, .32);
   color: #fff;
   font: 400 clamp(20px, 3cqw, 28px)/1 "Helvetica Neue", Arial, sans-serif;
-  cursor: pointer;
   backdrop-filter: blur(5px);
 }
 .world-interaction__source {
@@ -40,7 +39,7 @@
   padding: 5px 0; background: none; color: inherit;
   font: 600 clamp(10px, 1.75cqw, 15px)/1.3 monospace;
   letter-spacing: .045em; text-decoration: none;
-  cursor: pointer; pointer-events: auto;
+  pointer-events: auto;
 }
 .world-interaction button:hover, .world-interaction__source:hover { opacity: .68; }
 .world-interaction button[hidden] { display: none; }

@@ -74,7 +74,6 @@ body:has(.n01-qa) {
   border-radius: 0.35rem;
   background: #263d4b;
   color: #eaf1f4;
-  cursor: pointer;
   font-family: inherit;
   font-size: clamp(0.55rem, 1.75cqw, 0.72rem);
   font-weight: 600;
@@ -86,9 +85,9 @@ body:has(.n01-qa) {
 .n01-qa button:hover,
 .n01-qa__upload:hover { background: #35586a; }
 .n01-qa button.active { border-color: #f1ba74; background: #9d673c; color: #fff; }
-.n01-qa button:disabled { opacity: 0.42; cursor: not-allowed; }
+.n01-qa button:disabled { opacity: 0.42; }
 .n01-qa__upload { position: relative; overflow: hidden; }
-.n01-qa__upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.n01-qa__upload input { position: absolute; inset: 0; opacity: 0; width: 100%; }
 
 #n01-input-status {
   min-height: 1.25em;

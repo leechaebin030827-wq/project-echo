@@ -1,4 +1,5 @@
 import { CURSOR_LABELS } from '../content/WorldUiCopy.js';
+import { INTRO_TEXT, IntroState } from '../intro/config.js';
 
 export class InteractionCursor {
   constructor(stage, resolveWorldMode = () => 'blocked') {
@@ -28,12 +29,13 @@ export class InteractionCursor {
     this.onPointerUp = () => this.element.classList.remove('is-pressed');
     this.onPointerLeave = () => {
       this.lastTargetWasCanvas = false;
-      this.element.classList.remove('is-visible');
+      this.element.classList.remove('is-visible', 'is-pressed');
       if (this.currentMode === 'data-particle') this.setMode('blocked');
     };
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
     window.addEventListener('pointerdown', this.onPointerDown, { passive: true });
     window.addEventListener('pointerup', this.onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', this.onPointerUp, { passive: true });
     window.addEventListener('blur', this.onPointerLeave);
   }
 
@@ -52,7 +54,7 @@ export class InteractionCursor {
       ...this.pendingPointer,
       // A click can hide the return button without producing another pointer
       // move. Re-hit-test the same screen position so the canvas immediately
-      // regains hover instead of staying in the button/blocked mode.
+      // regains hover instead of staying in the previous UI mode.
       target: document.elementFromPoint(clientX, clientY),
     };
     this.lastTargetWasCanvas = false;
@@ -81,32 +83,68 @@ export class InteractionCursor {
     const now = performance.now();
     const reuseCanvasMode = onCanvas && this.lastTargetWasCanvas
       && this.currentMode !== 'data-particle' && now - this.lastCanvasPickAt < 32;
-    const mode = reuseCanvasMode ? this.currentMode : this.getMode(event);
+    let mode = reuseCanvasMode ? this.currentMode : this.getMode(event);
     if (onCanvas && !reuseCanvasMode) this.lastCanvasPickAt = now;
     this.lastTargetWasCanvas = onCanvas;
+    if (mode === 'blocked' || mode === 'compass' || mode === 'guide') {
+      const target = event.target instanceof Element ? event.target : null;
+      const guideTarget = target?.closest('button:disabled, [aria-disabled="true"]')
+        ? null : this.findGuideTarget(event.clientX, event.clientY);
+      if (guideTarget) {
+        mode = 'guide';
+        this.pointAtGuideTarget(event, guideTarget);
+      } else if (mode === 'guide') {
+        mode = onCanvas ? this.resolveWorldMode(event.clientX, event.clientY) : 'blocked';
+      }
+    }
     this.setMode(mode);
-    if (mode === 'camera-guide') this.pointAtCameraShutter(event);
   }
 
   getMode(event) {
     const target = event.target instanceof Element ? event.target : null;
-    const button = target?.closest('button');
-    if (button) return button.disabled ? 'blocked' : 'button';
-    if (target?.closest('a[href], [role="button"], [data-cursor="clickable"]')) return 'clickable';
-
     const introRoot = target?.closest('#intro-root');
-    if (introRoot) {
-      const state = introRoot.dataset.introState ?? 'OPENING_IMAGE';
-      const audioPromptActive = Boolean(introRoot.querySelector('.audio-start-prompt'));
-      if (state === 'OPENING_IMAGE' && !audioPromptActive) return 'clickable';
-      if (state === 'CAMERA') return 'camera-guide';
-      return 'blocked';
+    if (introRoot && !introRoot.classList.contains('is-handing-off')) {
+      const state = introRoot.dataset.introState ?? IntroState.OPENING_IMAGE;
+      if (state === IntroState.START_TITLE_IDLE
+        || (state === IntroState.OPENING_IMAGE
+          && !introRoot.querySelector('.audio-start-prompt:not(.is-dismissed)'))) {
+        return 'intro-start';
+      }
+      if (target?.closest('.start-title')) return 'blocked';
     }
+    const button = target?.closest('button');
+    if (button) return button.disabled ? 'blocked' : 'clickable';
+    const link = target?.closest('a[href], [role="button"], [data-cursor="clickable"]');
+    if (link) return link.getAttribute('aria-disabled') === 'true' ? 'blocked' : 'clickable';
 
     if (target?.closest('#world-canvas')) {
       return this.resolveWorldMode(event.clientX, event.clientY);
     }
     return 'blocked';
+  }
+
+  findGuideTarget(clientX, clientY) {
+    let nearest = null;
+    let nearestDistance = Infinity;
+    for (const button of this.stage.querySelectorAll('button:not(:disabled)')) {
+      if (button.hidden || button.closest('[aria-hidden="true"]')) continue;
+      if (button.matches('.developer-shortcut-toggle')
+        || button.closest('.developer-shortcut-panel, .n01-qa, .batch-qa')) continue;
+      const rect = button.getBoundingClientRect();
+      // A full-screen backdrop is a close target, not a useful direction cue.
+      if (!rect.width || !rect.height
+        || rect.width > this.stage.clientWidth / 2
+        || rect.height > this.stage.clientHeight / 2) continue;
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      if (!button.contains(document.elementFromPoint(x, y))) continue;
+      const distance = Math.hypot(x - clientX, y - clientY);
+      if (distance < nearestDistance) {
+        nearest = button;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
   }
 
   setMode(mode) {
@@ -120,14 +158,14 @@ export class InteractionCursor {
     this.currentLabel = label;
     this.element.dataset.mode = mode;
     this.glyph.textContent = mode === 'data-particle' ? this.nextIdentification()
-      : mode === 'button' ? '↗'
+      : mode === 'intro-start' ? INTRO_TEXT.clickScreen
+      : mode === 'guide' ? '↗'
       : mode === 'echo' ? CURSOR_LABELS.echo
         : mode === 'character' ? CURSOR_LABELS.character
           : mode === 'dance-group' ? CURSOR_LABELS.danceGroup
           : mode === 'character-back' ? CURSOR_LABELS.characterBack
             : mode === 'interactive-object' ? label
             : mode === 'compass' ? '↑'
-            : mode === 'camera-guide' ? '↗'
         : mode === 'blocked' ? '×' : '';
     if (mode === 'data-particle' && !this.identificationTimer) {
       this.identificationTimer = window.setInterval(() => {
@@ -142,10 +180,8 @@ export class InteractionCursor {
     return `${'◴◷◶◵'[this.identificationStep % 4]} ${hex()}:${hex()}/${hex()}`;
   }
 
-  pointAtCameraShutter(event) {
-    const shutter = this.stage.querySelector('.intro-shutter:not(:disabled)');
-    if (!shutter) return;
-    const rect = shutter.getBoundingClientRect();
+  pointAtGuideTarget(event, button) {
+    const rect = button.getBoundingClientRect();
     const targetX = rect.left + rect.width / 2;
     const targetY = rect.top + rect.height / 2;
     const angle = Math.atan2(targetY - event.clientY, targetX - event.clientX) * 180 / Math.PI;
@@ -158,6 +194,7 @@ export class InteractionCursor {
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('pointercancel', this.onPointerUp);
     window.removeEventListener('blur', this.onPointerLeave);
     this.element.remove();
   }

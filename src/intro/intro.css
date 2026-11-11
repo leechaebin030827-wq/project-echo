@@ -219,7 +219,6 @@ body:has(#intro-root:not([hidden])) .developer-shortcut-panel {
   color: #fff;
   pointer-events: auto;
   opacity: 1;
-  cursor: pointer;
   transition: opacity 900ms ease, visibility 0s linear;
 }
 .intro-root .start-title:not(.is-hidden) { opacity: 1; }

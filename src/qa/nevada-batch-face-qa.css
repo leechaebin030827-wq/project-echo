@@ -28,12 +28,12 @@ body:has(.batch-qa) {
 .batch-qa__media video { transform: scaleX(-1); }
 .batch-qa__media img[hidden] { display: none; }
 .batch-qa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.batch-qa button, .batch-qa__upload { min-height: 32px; padding: 7px 10px; border: 1px solid #6e8897; border-radius: 5px; background: #263d4b; color: #eaf1f4; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .025em; cursor: pointer; white-space: nowrap; }
+.batch-qa button, .batch-qa__upload { min-height: 32px; padding: 7px 10px; border: 1px solid #6e8897; border-radius: 5px; background: #263d4b; color: #eaf1f4; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .025em; white-space: nowrap; }
 .batch-qa button:hover, .batch-qa__upload:hover { background: #35586a; }
 .batch-qa button.active { border-color: #f1ba74; background: #9d673c; }
-.batch-qa button:disabled { opacity: .42; cursor: not-allowed; }
+.batch-qa button:disabled { opacity: .42; }
 .batch-qa__upload { position: relative; overflow: hidden; display: inline-grid; place-items: center; }
-.batch-qa__upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.batch-qa__upload input { position: absolute; inset: 0; width: 100%; opacity: 0; }
 #batch-status { margin: 0; color: #cad9df; font-size: 12px; }
 .batch-qa__workspace { display: grid; grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 1fr); gap: 14px; min-height: 490px; }
 .batch-qa__viewer { position: relative; min-height: 490px; overflow: hidden; border: 1px solid #66808e; border-radius: 9px; background: #aeb8c1; }

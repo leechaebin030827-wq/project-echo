@@ -66,7 +66,6 @@ button { -webkit-tap-highlight-color: transparent; }
   color: rgba(255, 255, 255, .58);
   font: 700 1.75cqw/1 "SFMono-Regular", Consolas, monospace;
   letter-spacing: .08em;
-  cursor: pointer;
   opacity: .58;
   transition: opacity 140ms ease, color 140ms ease, background 140ms ease;
 }
@@ -308,7 +307,6 @@ button { -webkit-tap-highlight-color: transparent; }
   opacity: 0;
   transition: opacity 1.8s cubic-bezier(.2,.75,.25,1);
   touch-action: none;
-  cursor: none;
 }
 
 .interaction-cursor {
@@ -361,6 +359,16 @@ button { -webkit-tap-highlight-color: transparent; }
   background: #fff;
 }
 
+.interaction-cursor[data-mode="intro-start"] {
+  width: auto;
+  height: auto;
+}
+.interaction-cursor[data-mode="intro-start"] .interaction-cursor__glyph {
+  font-size: 2.592593cqw;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
 .interaction-cursor[data-mode="character"],
 .interaction-cursor[data-mode="dance-group"] {
   width: auto;
@@ -385,12 +393,6 @@ button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.04em;
 }
 
-.interaction-cursor[data-mode="button"] {
-  width: 4.444444cqw;
-  height: 4.444444cqw;
-}
-.interaction-cursor[data-mode="button"] .interaction-cursor__glyph { font-size: 4.444444cqw; }
-
 .interaction-cursor[data-mode="compass"] {
   width: 4.2cqw;
   height: 4.2cqw;
@@ -402,11 +404,11 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: transform 160ms ease;
 }
 
-.interaction-cursor[data-mode="camera-guide"] {
+.interaction-cursor[data-mode="guide"] {
   width: 4.444444cqw;
   height: 4.444444cqw;
 }
-.interaction-cursor[data-mode="camera-guide"] .interaction-cursor__glyph {
+.interaction-cursor[data-mode="guide"] .interaction-cursor__glyph {
   font-size: 4.444444cqw;
   transform: rotate(var(--guide-rotation, 0deg));
   transform-origin: center;
@@ -526,7 +528,6 @@ button { -webkit-tap-highlight-color: transparent; }
   inset: 0;
   border: 0;
   background: rgba(0, 0, 0, .82);
-  cursor: pointer;
 }
 
 .pacific-photo-frame {
@@ -840,12 +841,11 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,255,255,.7);
   border-radius: 50%;
   background: transparent;
-  cursor: pointer;
 }
 
 .round-button span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #f2f3f3; transition: transform .2s ease, opacity .2s ease; }
 .round-button:hover span { transform: scale(.91); }
-.round-button:disabled { opacity: .3; cursor: wait; }
+.round-button:disabled { opacity: .3; }
 
 .preview-actions { display: flex; gap: 10px; }
 .preview-actions button {
@@ -856,10 +856,9 @@ button { -webkit-tap-highlight-color: transparent; }
   color: #fff;
   font-size: 10px;
   letter-spacing: .18em;
-  cursor: pointer;
 }
 .preview-actions .primary { background: #f1f3f4; color: #0a0b0c; border-color: #f1f3f4; }
-.preview-actions button:disabled { opacity: .45; cursor: wait; }
+.preview-actions button:disabled { opacity: .45; }
 
 .world-loading {
   position: absolute;
