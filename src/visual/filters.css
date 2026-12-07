@@ -1,0 +1,42 @@
+/* One shared final display treatment, used by the exhibition and both tools. */
+body::before, body::after { display:none; }
+.stage {
+  filter: brightness(var(--fx-brightness, 1)) contrast(var(--fx-contrast, 1)) saturate(var(--fx-saturation, 1))
+    hue-rotate(calc(var(--fx-hue, 0) * 1deg)) grayscale(var(--fx-grayscale, 0)) sepia(var(--fx-sepia, 0))
+    blur(calc(var(--fx-blur, 0) * var(--filter-stage-width, 2160px) / 2160));
+}
+.project-filter-layer { position:absolute;inset:0;pointer-events:none; }
+.project-filter-light { z-index:2147483646;background:rgba(255,255,255,var(--fx-lightLift,.12));mix-blend-mode:soft-light; }
+.project-filter-tint { z-index:2147483647;background:rgba(var(--fx-tintR,224),var(--fx-tintG,161),var(--fx-tintB,255),var(--fx-tintStrength,.1));mix-blend-mode:multiply; }
+.project-filter-vignette { z-index:849;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,var(--fx-vignette,0)) 100%); }
+.stage::after { opacity:var(--fx-stageScan,1); }
+.vintage-film-overlay__grain { opacity:var(--fx-filmGrain,.035); }
+.crt-texture-overlay { backdrop-filter:contrast(calc(1 + .035 * var(--fx-crtGlass,1))) saturate(calc(1 + .166 * var(--fx-crtGlass,1))) brightness(calc(1 + .015 * var(--fx-crtGlass,1))); }
+.crt-texture-overlay__roll { animation-duration:calc(var(--fx-crtRollSeconds,5.8) * 1s); }
+body.typography-background .stage { filter:none; }
+body.typography-background .project-filter-layer { display:none; }
+
+/* Clean photo output keeps the colour/glass/glow layers. */
+body.photo-booth-mode .stage::after,
+body.photo-booth-mode .vintage-film-overlay__grain,
+body.photo-booth-mode .crt-texture-overlay__mask,
+body.photo-booth-mode .crt-texture-overlay__scanlines,
+body.photo-booth-mode .crt-texture-overlay__roll { display:none; }
+
+/* Difference belongs to the text, never to the background of a control. */
+.echo-difference-run { mix-blend-mode:difference; }
+:is(.echo-caption,.world-entry-overlay,.echo-return-quote,.camera-guidance,.interaction-cursor,.intro-caption-host,.start-title__camera-array p) .echo-difference-run { mix-blend-mode:normal; }
+.intro-caption-host { mix-blend-mode:difference; }
+.intro-caption-host :is(.caption-layer,.echo-difference-run) { mix-blend-mode:normal; }
+.intro-text-host:has(.typing-quote:not(.is-hidden)),
+.intro-text-host:has(.intro-loading:not(.is-hidden)) { mix-blend-mode:difference; }
+.intro-text-host:has(.typing-quote:not(.is-hidden)) :is(.typing-quote,.echo-difference-run),
+.intro-text-host:has(.intro-loading:not(.is-hidden)) :is(.intro-loading,.echo-difference-run) { mix-blend-mode:normal; }
+.camera-guidance,.start-title__camera-array p { mix-blend-mode:difference; }
+/* Preview design boards are transformed; blend their text-only parent once. */
+.template-layer:not(:has(.start-title__camera-array)) { mix-blend-mode:difference; }
+.template-layer:not(:has(.start-title__camera-array)) :is(.echo-caption,.caption-layer,.typing-quote,.world-entry-overlay,.echo-difference-run) { mix-blend-mode:normal; }
+
+.stage button .echo-difference-run { color:#fff; }
+
+.crt-texture-overlay { opacity:var(--fx-enabled,1); }

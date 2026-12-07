@@ -1,0 +1,13 @@
+{
+  "webcam": {
+    "zoom": 1.6,
+    "offsetX": -30,
+    "offsetY": -16,
+    "faceSlim": 10,
+    "eyeSize": 6
+  },
+  "session": {
+    "activeDay": "ddp",
+    "lastStartedDay": "ddp"
+  }
+}

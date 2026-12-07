@@ -1,0 +1,36 @@
+.kobe-photo-gust {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+.kobe-photo-gust__paper {
+  position: absolute;
+  margin: 0;
+  padding: .5%;
+  box-sizing: border-box;
+  background: #e7e2d8;
+  box-shadow: 0 9px 22px #0005, 0 1px 3px #0006;
+  transform-origin: 50% 28%;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+}
+.kobe-photo-gust__paper[hidden] { display: none; }
+.kobe-photo-gust__paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: rotateX(var(--paper-bend, 0deg));
+  transform-origin: 50% 15%;
+  backface-visibility: visible;
+}
+.kobe-photo-gust__paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #fff2, transparent 35%, #0001 75%, #fff3);
+  pointer-events: none;
+}

@@ -1,0 +1,62 @@
+/* Numeric tokens are 2160 × 3840 design pixels. Intro design boards already
+   scale as a unit; world captions convert the same tokens to stage units. */
+.caption-layer {
+  top: calc(var(--captionTop, 500) * 1px);
+  width: calc(var(--captionWidth, 1900) * 1px);
+  font-family: "Helvetica Neue", "Apple SD Gothic Neo", Arial, sans-serif;
+  mix-blend-mode: difference;
+}
+.caption-korean, .echo-caption-korean {
+  font-weight: var(--captionKoWeight, 800);
+  line-height: var(--captionKoLineHeight, 1.3);
+}
+.caption-english, .echo-caption-english {
+  font-weight: var(--captionLocalWeight, 500);
+  line-height: var(--captionLocalLineHeight, 1.3);
+}
+.caption-korean { font-size: calc(var(--captionKoSize, 108) * 1px); letter-spacing: calc(var(--captionKoTracking, 0) * 1px); }
+.caption-english { font-size: calc(var(--captionLocalSize, 52) * 1px); letter-spacing: calc(var(--captionLocalTracking, 0) * 1px); margin-top: calc(var(--captionGap, 24) * 1px) !important; }
+.echo-caption {
+  top: calc(var(--captionTop, 500) / 38.4 * 1%);
+  width: calc(var(--captionWidth, 1900) / 21.6 * 1cqw);
+}
+.echo-caption-korean { font-size: calc(var(--captionKoSize, 108) / 21.6 * 1cqw); letter-spacing: calc(var(--captionKoTracking, 0) / 21.6 * 1cqw); }
+.echo-caption-english { font-size: calc(var(--captionLocalSize, 52) / 21.6 * 1cqw); letter-spacing: calc(var(--captionLocalTracking, 0) / 21.6 * 1cqw); margin-top: calc(var(--captionGap, 24) / 21.6 * 1cqw) !important; }
+.caption-korean, .caption-english, .echo-caption-korean, .echo-caption-english {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.world-entry-copy { font-size: calc(var(--entryCopySize, 100) * 1px); letter-spacing: calc(var(--entryCopyTracking, .3) * 1px); line-height: var(--entryCopyLineHeight, 1.5); }
+.world-entry-word span { letter-spacing: calc(var(--entryTracking, 0) * 1px); }
+.typing-quote .quote-korean { font-size: calc(var(--quoteKoSize, 48) * 1px); }
+.typing-quote .quote-english { font-size: calc(var(--quoteLocalSize, 36) * 1px); }
+.typing-quote .quote-source { font-size: calc(var(--quoteSourceSize, 24) * 1px); }
+.typing-quote p { letter-spacing: calc(var(--quoteTracking, 0) * 1px); line-height: var(--quoteLineHeight, 1.5); }
+.echo-return-quote .quote-korean { font-size: calc(var(--quoteKoSize, 48) / 21.6 * 1cqw); }
+.echo-return-quote .quote-english { font-size: calc(var(--quoteLocalSize, 36) / 21.6 * 1cqw); }
+.echo-return-quote .quote-source { font-size: calc(var(--quoteSourceSize, 24) / 21.6 * 1cqw); }
+.echo-return-quote p { letter-spacing: calc(var(--quoteTracking, 0) / 21.6 * 1cqw); line-height: var(--quoteLineHeight, 1.5); }
+.start-title__camera-array-asset {
+  transform: translateX(calc(var(--coverTracking, 0) * var(--coverOffset, 0) * 1px)) scale(var(--coverScale, 1));
+  transform-origin: left center;
+}
+body.typography-background #echo-caption,
+body.typography-background .world-entry-overlay,
+body.typography-background .developer-shortcut-toggle,
+body.typography-background .developer-shortcut-panel,
+body.typography-background .interaction-cursor { display: none !important; }
+
+/* Camera instructions use the same bilingual caption template. */
+.camera-guidance { top: calc(var(--captionTop, 500) * 1px); width: calc(var(--captionWidth, 1900) * 1px); }
+.camera-guidance__korean { font-size: calc(var(--captionKoSize, 108) * 1px); font-weight: var(--captionKoWeight, 800); line-height: var(--captionKoLineHeight, 1.3); letter-spacing: calc(var(--captionKoTracking, 0) * 1px); white-space: pre-wrap; overflow-wrap: anywhere; }
+.camera-guidance__english { font-size: calc(var(--captionLocalSize, 52) * 1px); font-weight: var(--captionLocalWeight, 500); line-height: var(--captionLocalLineHeight, 1.3); letter-spacing: calc(var(--captionLocalTracking, 0) * 1px); margin-top: calc(var(--captionGap, 24) * 1px) !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The tool applies the exhibition finish above both the live background and
+   its editable text, so the embedded background must not apply it twice. */
+body.typography-background::before,
+body.typography-background::after,
+body.typography-background .stage::after,
+body.typography-background .crt-texture-overlay,
+body.typography-background .vintage-film-overlay { display:none; }
+
+.world-entry-word { text-transform: uppercase; }
