@@ -6,7 +6,7 @@ The runtime uses `public/models/Hamina1018.runtime.glb`, generated from the supp
 geometry compression and WebP textures:
 
 ```sh
-/Users/chaebin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+python3 \
   tools/optimize_hamina_glb.py /path/to/Hamina1018.glb public/models/Hamina1018.optimized.glb
 node /path/to/@gltf-transform/cli/bin/cli.js optimize \
   public/models/Hamina1018.optimized.glb public/models/Hamina1018.runtime.glb \

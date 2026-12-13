@@ -1,5 +1,5 @@
 {
-  "source": "/Users/chaebin/2026 Graduation Project/1007 Final Project/artifacts/pipeline/character_n11/character_n11_animated.glb",
+  "source": "character_n11_animated.glb",
   "sha256": "1dcfd758d38580ac68085fc0139eaaa3d8c26705c574c468acf78c26c737c028",
   "blender_version": "3.2.1",
   "coordinate_system": "Blender: Z up; exported glTF/Three.js: Y up",
