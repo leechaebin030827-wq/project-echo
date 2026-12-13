@@ -1,4 +1,36 @@
-# PROJECT ECHO
+# Project ECHO
+
+An interactive, browser-based exhibition that moves visitors through three data-infrastructure worlds: Nevada, Hamina, and the Pacific Light Cable. The visit order varies between sessions, with Nevada or Hamina first.
+
+## My contribution
+
+This repository presents the web experience and its interaction design. The implementation includes the visit flow, world transitions, camera and object interactions, browser-based face processing, and the visitor photo archive. Models, recordings, and other exhibition media are project assets; this README does not attribute their creation to one person.
+
+## Key features
+
+- Three navigable 3D worlds with shared presentation and world-specific interactions.
+- A visit controller that coordinates entry, transitions, and the route through the exhibition.
+- Browser-side face capture and compositing; visitor photos are stored in the browser's IndexedDB.
+- Scene-specific narration cues and a development-only shortcut menu for testing routes and camera states.
+
+## Tech stack and implementation
+
+Built with JavaScript, Three.js, MediaPipe Tasks Vision, and Vite. `src/app/ExperienceController.js` owns the exhibition flow, `src/app/WorldRoute.js` selects the world order, `src/world/` contains 3D scenes, and `src/face/` handles face processing. See [the project structure](docs/PROJECT_STRUCTURE.md) for a fuller code map.
+
+## Getting started
+
+```sh
+npm ci
+npm run dev
+```
+
+The development server uses `http://127.0.0.1:5176/`. Webcam access requires localhost or HTTPS and browser permission. Run `npm test` for the repository's Node tests and `npm run build` for a production build.
+
+## Demo and credits
+
+No public live demo is linked from this repository. The project includes 3D, audio, and visual assets used by the exhibition. Credit and reuse terms for those assets should be checked before reusing them outside this project.
+
+## Detailed implementation notes (Korean)
 
 Three.js 기반 세로형 인터랙티브 전시입니다. Nevada, Hamina, Pacific Light Cable 세 월드를 한 번의 관람에서 방문하며, 순서는 매 실행마다 달라집니다. 첫 월드는 Nevada 또는 Hamina입니다.
 
